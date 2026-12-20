@@ -52,7 +52,6 @@ export const plans: Plan[] = [
     name: "通話レビュー",
     summary: "Discord通話で録画1試合を一緒に見返し、その場で質問しながら進めます。",
     priceJpy: 3000,
-    firstTimePriceJpy: 500,
     billing: "one-time",
     duration: "Discord通話 / 画面共有で一緒に視聴",
     features: [
@@ -106,7 +105,7 @@ export const faqs: Faq[] = [
     id: "first-time",
     question: "初回価格は誰でも使えますか？",
     answer:
-      "初めてお申し込みいただく方は、最初の1試合を初回価格で受けられます。2回目以降は通常価格となります。",
+      "初めてお申し込みいただく方は、テキストレビューの最初の1試合を初回価格で受けられます。2回目以降は通常価格となります。通話レビューには初回価格はありません。",
   },
   {
     id: "payment",
