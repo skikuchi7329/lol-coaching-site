@@ -12,6 +12,14 @@ export function Footer() {
               {site.siteName}
             </p>
             <p className="mt-2 text-xs text-mist">League of Legends VODレビュー</p>
+            <a
+              href={site.xUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-3 inline-block font-mono text-xs text-mist transition hover:text-gold"
+            >
+              X {site.xHandle}
+            </a>
           </div>
 
           <nav aria-label="フッターメニュー">

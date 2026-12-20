@@ -1,4 +1,3 @@
-import { RankProofSlot } from "@/components/RankProofSlot";
 import { SectionHeading } from "@/components/SectionHeading";
 import { getStats, site } from "@/data/site";
 
@@ -23,8 +22,8 @@ export function ProofSection() {
       <div className="mx-auto max-w-6xl px-5">
         <SectionHeading
           eyebrow="PROOF"
-          title="実績とランク証明"
-          lead="コーチ本人のランクは、戦績サイトとスクリーンショットで確認できる形で公開しています。"
+          title="コーチの実績"
+          lead="コーチ本人のランクと戦績は、OP.GGでそのまま確認できます。"
         />
 
         <dl className="grid grid-cols-2 border-l border-t border-line lg:grid-cols-4">
@@ -54,13 +53,16 @@ export function ProofSection() {
             OP.GGで戦績を確認する
             <span aria-hidden>↗</span>
           </a>
+          <a
+            href={site.xUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 text-gold underline underline-offset-4 transition hover:text-bone"
+          >
+            X {site.xHandle}
+            <span aria-hidden>↗</span>
+          </a>
         </p>
-
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {site.proofImages.map((image) => (
-            <RankProofSlot key={image.id} image={image} />
-          ))}
-        </div>
 
         <div className="mt-16 grid gap-8 md:grid-cols-3">
           {principles.map((item, index) => (

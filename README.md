@@ -38,7 +38,6 @@ src/
 | --- | --- |
 | サイト名・コーチ名・Discord ID・本番URL・実績の数値 | `src/data/site.ts` |
 | 料金プラン・FAQ | `src/data/plans.ts` |
-| ランク証明スクリーンショット | `public/proof/` に画像を置き、`site.ts` の `proofImages[].src` を設定 |
 | 特商法表記・利用規約・プライバシーポリシーの【 】部分 | `src/app/legal/*/page.tsx` |
 
 ## 申込フォームの通知

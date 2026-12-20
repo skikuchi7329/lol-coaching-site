@@ -10,20 +10,6 @@ export type ProofStat = {
   note?: string;
 };
 
-export type ProofImage = {
-  id: string;
-  /** 枠の見出し */
-  title: string;
-  /** 補足説明 */
-  caption: string;
-  /**
-   * 画像パス。public/ 配下に置いたファイルを "/proof/xxx.png" の形で指定する。
-   * null の間はプレースホルダー枠が表示される。
-   */
-  src: string | null;
-  alt: string;
-};
-
 export type VodMethod = {
   id: string;
   name: string;
@@ -41,6 +27,9 @@ export type SiteConfig = {
   /** true の間は検索エンジンに載らない（noindex）。公開準備ができたら false にする */
   noindex: boolean;
   discordId: string;
+  /** X（旧Twitter）のアカウント */
+  xUrl: string;
+  xHandle: string;
   /** メインロール・サーバーなどHeroに出す短いタグ */
   tags: string[];
   /** OP.GG などの戦績ページ。ランクの裏付けとしてリンクする */
@@ -54,19 +43,20 @@ export type SiteConfig = {
   peakRank: string;
   currentRank: string;
   mainRoles: string;
-  proofImages: ProofImage[];
   /** 録画（VOD）の受け取り方法 */
   vodMethods: VodMethod[];
 };
 
 export const site: SiteConfig = {
   siteName: "RIFT COACHING",
-  coachName: "YOUR NAME", // TODO: コーチ名
+  coachName: "しょぺこ",
   description:
     "League of Legends のVODレビュー専門コーチング。あなたの試合の録画から、「次の1試合で変えること」を具体的に持ち帰ってもらいます。テキストと通話の2形式。",
   url: "https://example.com", // TODO: 本番URL
   noindex: true, // TODO: 仮の内容を差し替え終わったら false にする
   discordId: "your_discord_id", // TODO: Discord ID
+  xUrl: "https://x.com/shopecohealsu",
+  xHandle: "@shopecohealsu",
   tags: ["JP サーバー", "メインロール: ADC / SUP", "対象: 初心者〜エメラルド"],
 
   opggUrl:
@@ -77,30 +67,6 @@ export const site: SiteConfig = {
   peakRank: "Master",
   currentRank: "Master",
   mainRoles: "ADC / SUP",
-
-  proofImages: [
-    {
-      id: "current",
-      title: "現在のランク",
-      caption: "クライアントのプロフィール画面",
-      src: null, // 例: "/proof/rank-current.png"
-      alt: "現在のランクが分かるプロフィール画面のスクリーンショット",
-    },
-    {
-      id: "peak",
-      title: "最高到達ランク",
-      caption: "シーズン終了時のランク表示",
-      src: null,
-      alt: "最高到達ランクが分かるスクリーンショット",
-    },
-    {
-      id: "history",
-      title: "戦績サイト",
-      caption: "OP.GG などのシーズン履歴",
-      src: null,
-      alt: "戦績サイトのシーズン履歴スクリーンショット",
-    },
-  ],
 
   vodMethods: [
     {

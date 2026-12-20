@@ -90,7 +90,7 @@ export function Hero() {
               href="#proof"
               className="flex items-center justify-between border-t border-line pt-4 text-xs text-mist transition hover:text-gold"
             >
-              ランク証明を見る
+              実績を見る
               <span aria-hidden>↓</span>
             </Link>
           </div>
