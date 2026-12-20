@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink-950: #06080b;
+  --color-ink-900: #0a0d12;
+  --color-ink-800: #10151c;
+  --color-ink-700: #18202a;
+  --color-line: #232d3a;
+  --color-mist: #8b98a9;
+  --color-bone: #e8edf2;
+  --color-volt: #d4ff3f;
+  --color-volt-dim: #a9cc2f;
+  --color-danger: #ff6b6b;
+
+  --font-sans: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP",
+    "Yu Gothic UI", "Meiryo", system-ui, sans-serif;
+  --font-display: "Avenir Next Condensed", "Arial Narrow", "Roboto Condensed",
+    "Hiragino Kaku Gothic ProN", "Noto Sans JP", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", "Roboto Mono", Menlo,
+    Consolas, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--color-ink-950);
+    color: var(--color-bone);
+    font-family: var(--font-sans);
+    line-height: 1.8;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background-color: var(--color-volt);
+    color: var(--color-ink-950);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-volt);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* 右上・左下を切り落とした角。競技UIっぽい輪郭に使う */
+@utility clip-corner {
+  clip-path: polygon(
+    0 0,
+    calc(100% - 14px) 0,
+    100% 14px,
+    100% 100%,
+    14px 100%,
+    0 calc(100% - 14px)
+  );
+}
+
+@utility clip-corner-sm {
+  clip-path: polygon(
+    0 0,
+    calc(100% - 8px) 0,
+    100% 8px,
+    100% 100%,
+    8px 100%,
+    0 calc(100% - 8px)
+  );
+}
+
+@layer components {
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, rgb(255 255 255 / 0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.035) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+
+  .btn-primary {
+    @apply clip-corner-sm inline-flex items-center justify-center gap-2 bg-volt px-6 py-3 text-sm font-bold tracking-wide text-ink-950 transition hover:bg-white disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-ghost {
+    @apply clip-corner-sm inline-flex items-center justify-center gap-2 bg-ink-700 px-6 py-3 text-sm font-bold tracking-wide text-bone transition hover:bg-line;
+  }
+
+  .field {
+    @apply w-full border border-line bg-ink-900 px-3.5 py-2.5 text-sm text-bone placeholder:text-mist/60 transition focus:border-volt focus:outline-none;
+  }
+
+  .field[aria-invalid="true"] {
+    @apply border-danger;
+  }
+}

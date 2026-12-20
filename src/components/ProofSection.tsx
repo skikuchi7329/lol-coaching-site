@@ -1,0 +1,66 @@
+import { RankProofSlot } from "@/components/RankProofSlot";
+import { SectionHeading } from "@/components/SectionHeading";
+import { site } from "@/data/site";
+
+const principles = [
+  {
+    title: "「なぜ負けたか」を1つに絞る",
+    body: "改善点を10個並べても次の試合では実行できません。毎回、最も勝率に効く1〜2点だけを持ち帰ってもらいます。",
+  },
+  {
+    title: "あなたの試合が教材",
+    body: "一般論の講義ではなく、あなた自身のリプレイを止めながら、その場面で取れた選択肢を一緒に確認します。",
+  },
+  {
+    title: "再現できる判断基準を渡す",
+    body: "「この場面はこう」ではなく、次に似た場面が来たときに自分で判断できる基準として言語化します。",
+  },
+];
+
+export function ProofSection() {
+  return (
+    <section id="proof" className="border-b border-line py-20 sm:py-28">
+      <div className="mx-auto max-w-6xl px-5">
+        <SectionHeading
+          eyebrow="PROOF"
+          title="実績とランク証明"
+          lead="コーチ本人のランクは、スクリーンショットで確認できる形で公開しています。"
+        />
+
+        <dl className="grid grid-cols-2 border-l border-t border-line lg:grid-cols-4">
+          {site.stats.map((stat) => (
+            <div key={stat.label} className="border-b border-r border-line p-5 sm:p-6">
+              <dt className="font-mono text-[11px] tracking-[0.2em] text-mist">
+                {stat.label}
+              </dt>
+              <dd className="mt-2 font-display text-3xl font-bold leading-none sm:text-4xl">
+                {stat.value}
+              </dd>
+              {stat.note && (
+                <dd className="mt-2 font-mono text-[11px] text-mist">{stat.note}</dd>
+              )}
+            </div>
+          ))}
+        </dl>
+
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {site.proofImages.map((image) => (
+            <RankProofSlot key={image.id} image={image} />
+          ))}
+        </div>
+
+        <div className="mt-16 grid gap-8 md:grid-cols-3">
+          {principles.map((item, index) => (
+            <div key={item.title} className="border-t border-line pt-5">
+              <p className="font-mono text-xs text-volt">
+                {String(index + 1).padStart(2, "0")}
+              </p>
+              <h3 className="mt-2 text-lg font-bold">{item.title}</h3>
+              <p className="mt-2 text-sm text-mist">{item.body}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
