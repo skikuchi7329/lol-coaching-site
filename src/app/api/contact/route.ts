@@ -4,7 +4,7 @@ import {
   toFieldErrors,
   type ContactResponse,
 } from "@/lib/contact-schema";
-import { sendContactMail } from "@/lib/mailer";
+import { notifyContact } from "@/lib/notify";
 
 export const runtime = "nodejs";
 
@@ -42,9 +42,9 @@ export async function POST(request: Request) {
     );
   }
 
-  const result = await sendContactMail(parsed.data);
+  const result = await notifyContact(parsed.data);
   if (!result.ok) {
-    console.error("[contact] 送信に失敗しました:", result.error);
+    console.error("[contact] 通知に失敗しました:", result.error);
     return json(
       {
         ok: false,

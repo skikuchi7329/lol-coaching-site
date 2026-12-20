@@ -25,7 +25,7 @@ src/
 │  └─ plans.ts               料金プラン・FAQ
 └─ lib/
    ├─ contact-schema.ts      Zodスキーマ（クライアント/サーバー共用）
-   └─ mailer.ts              Resend送信 or モック
+   └─ notify.ts              Discord通知 or モック
 ```
 
 ## 公開前に差し替えるもの
@@ -39,10 +39,11 @@ src/
 | ランク証明スクリーンショット | `public/proof/` に画像を置き、`site.ts` の `proofImages[].src` を設定 |
 | 特商法表記・利用規約・プライバシーポリシーの【 】部分 | `src/app/legal/*/page.tsx` |
 
-## 申込フォームの送信
+## 申込フォームの通知
 
-`.env.example` を `.env.local` にコピーして設定します。
+申込があると、Discord の Webhook でチャンネルに通知します。`.env.example` を `.env.local` にコピーして設定します（Vercel では Settings → Environment Variables）。
 
-- `RESEND_API_KEY` **未設定**: モック動作。申込内容をサーバーログに出力するだけで、メールは送られません。
-- `RESEND_API_KEY` **設定済み**: [Resend](https://resend.com) 経由で `CONTACT_TO_EMAIL` 宛に通知メールを送信します。
-  `CONTACT_FROM_EMAIL` には Resend で認証済みのドメインのアドレスを指定してください。
+- `DISCORD_WEBHOOK_URL` **未設定**: モック動作。申込内容をサーバーログに出力するだけで、通知は届きません。
+- `DISCORD_WEBHOOK_URL` **設定済み**: そのチャンネルに申込内容を投稿します。
+
+Webhook URL の取得: チャンネルの編集 → 連携サービス → ウェブフック → 新しいウェブフック → URLをコピー
