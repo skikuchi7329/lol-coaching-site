@@ -9,6 +9,7 @@ export const metadata: Metadata = {
     template: `%s | ${site.siteName}`,
   },
   description: site.description,
+  robots: site.noindex ? { index: false, follow: false } : undefined,
   openGraph: {
     title: `${site.siteName} | LoL VODレビュー`,
     description: site.description,

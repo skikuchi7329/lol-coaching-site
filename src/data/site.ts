@@ -38,6 +38,8 @@ export type SiteConfig = {
   description: string;
   /** 本番URL（OGPなどに使用） */
   url: string;
+  /** true の間は検索エンジンに載らない（noindex）。公開準備ができたら false にする */
+  noindex: boolean;
   discordId: string;
   /** メインロール・サーバーなどHeroに出す短いタグ */
   tags: string[];
@@ -53,6 +55,7 @@ export const site: SiteConfig = {
   description:
     "League of Legends のVODレビュー専門コーチング。あなたの試合の録画から、「次の1試合で変えること」を具体的に持ち帰ってもらいます。テキストと通話の2形式。",
   url: "https://example.com", // TODO: 本番URL
+  noindex: true, // TODO: 仮の内容を差し替え終わったら false にする
   discordId: "your_discord_id", // TODO: Discord ID
   tags: ["JP サーバー", "メインロール: MID", "全ロール対応"], // TODO
 
