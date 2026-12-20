@@ -24,6 +24,14 @@ export type ProofImage = {
   alt: string;
 };
 
+export type VodMethod = {
+  id: string;
+  name: string;
+  description: string;
+  /** 推奨する方法に付けるラベル */
+  recommended?: boolean;
+};
+
 export type SiteConfig = {
   siteName: string;
   coachName: string;
@@ -35,6 +43,8 @@ export type SiteConfig = {
   tags: string[];
   stats: ProofStat[];
   proofImages: ProofImage[];
+  /** 録画（VOD）の受け取り方法 */
+  vodMethods: VodMethod[];
 };
 
 export const site: SiteConfig = {
@@ -75,6 +85,22 @@ export const site: SiteConfig = {
       caption: "OP.GG などのシーズン履歴",
       src: null,
       alt: "戦績サイトのシーズン履歴スクリーンショット",
+    },
+  ],
+
+  vodMethods: [
+    {
+      id: "youtube",
+      name: "YouTube 限定公開",
+      description:
+        "録画をYouTubeに「限定公開」でアップロードし、URLを送ってください。URLを知っている人だけが視聴できます。",
+      recommended: true,
+    },
+    {
+      id: "gigafile",
+      name: "ギガファイル便",
+      description:
+        "動画ファイルをギガファイル便にアップロードし、ダウンロードURLを送ってください。保持期限は7日以上に設定してください。",
     },
   ],
 };

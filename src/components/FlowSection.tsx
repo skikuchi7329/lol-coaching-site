@@ -1,4 +1,5 @@
 import { SectionHeading } from "@/components/SectionHeading";
+import { site } from "@/data/site";
 
 const steps = [
   {
@@ -6,16 +7,16 @@ const steps = [
     body: "現在のランク・ロールと、困っていることを送ってください。",
   },
   {
-    title: "Discordで日程調整",
-    body: "コーチからDiscordでご連絡し、実施日時とレビューする試合を決めます。",
+    title: "試合の録画を共有",
+    body: "見てほしい1試合の録画を、YouTube限定公開またはギガファイル便で共有してください。",
   },
   {
-    title: "お支払い",
-    body: "日程確定後にお支払い方法をご案内します。確認が取れた時点で予約確定です。",
+    title: "日程調整とお支払い",
+    body: "Discordで実施日時を決め、お支払い方法をご案内します。確認が取れた時点で予約確定です。",
   },
   {
     title: "VODレビュー実施",
-    body: "Discordの通話と画面共有でリプレイを一緒に見返します。終了後に改善ポイントのメモをお送りします。",
+    body: "Discordの通話と画面共有で録画を一緒に見返します。終了後に改善ポイントのメモをお送りします。",
   },
 ];
 
@@ -36,7 +37,7 @@ export function FlowSection() {
               {index < steps.length - 1 && (
                 <span
                   aria-hidden
-                  className="absolute right-5 top-7 hidden font-mono text-volt lg:block"
+                  className="absolute right-5 top-7 hidden font-mono text-gold lg:block"
                 >
                   →
                 </span>
@@ -44,6 +45,28 @@ export function FlowSection() {
             </li>
           ))}
         </ol>
+
+        <div className="mt-12">
+          <h3 className="flex items-center gap-3 text-base font-bold">
+            <span aria-hidden className="diamond" />
+            録画の送り方
+          </h3>
+          <ul className="mt-5 grid gap-5 md:grid-cols-2">
+            {site.vodMethods.map((method) => (
+              <li key={method.id} className="border border-line bg-ink-900 p-6">
+                <p className="flex items-center justify-between gap-3">
+                  <span className="font-bold text-gold">{method.name}</span>
+                  {method.recommended && (
+                    <span className="border border-hex/60 px-2 py-0.5 font-mono text-[10px] tracking-widest text-hex">
+                      おすすめ
+                    </span>
+                  )}
+                </p>
+                <p className="mt-2 text-sm text-mist">{method.description}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );

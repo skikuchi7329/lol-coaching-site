@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { SectionHeading } from "@/components/SectionHeading";
-import { billingLabel, formatPrice, plans } from "@/data/plans";
+import { billingLabel, formatPrice, formatYen, plans } from "@/data/plans";
 
 export function PricingSection() {
   // プランが1つのときは横長の1枚カード、複数のときはカードを並べる
@@ -12,7 +12,7 @@ export function PricingSection() {
         <SectionHeading
           eyebrow="PRICING"
           title="料金"
-          lead="1試合単位の都度払いです。入会金や月額料金はありません。表示は税込価格です。"
+          lead="1試合単位の都度払いです。入会金や月額料金はありません。はじめての方は初回価格でお試しいただけます。"
         />
 
         <ul className={single ? "max-w-4xl" : "grid gap-5 lg:grid-cols-3"}>
@@ -21,7 +21,7 @@ export function PricingSection() {
             return (
               <li
                 key={plan.id}
-                className={`clip-corner p-px ${highlight ? "bg-volt" : "bg-line"}`}
+                className={`clip-corner p-px ${highlight ? "bg-gold" : "bg-line"}`}
               >
                 <article
                   className={`clip-corner h-full bg-ink-900 p-7 sm:p-9 ${
@@ -32,7 +32,7 @@ export function PricingSection() {
                     <div className="flex items-start justify-between gap-3">
                       <h3 className="font-display text-xl font-bold">{plan.name}</h3>
                       {plan.recommended && !single && (
-                        <span className="shrink-0 bg-volt px-2 py-0.5 font-mono text-[10px] font-bold tracking-widest text-ink-950">
+                        <span className="shrink-0 bg-gold px-2 py-0.5 font-mono text-[10px] font-bold tracking-widest text-ink-950">
                           おすすめ
                         </span>
                       )}
@@ -40,12 +40,26 @@ export function PricingSection() {
                     <p className="mt-2 text-sm text-mist">{plan.summary}</p>
 
                     <p className="mt-6 flex items-baseline gap-2">
-                      <span className="font-display text-5xl font-bold leading-none tracking-tight sm:text-6xl">
+                      <span className="text-gilded font-display text-5xl font-bold leading-none tracking-tight sm:text-6xl">
                         {formatPrice(plan)}
                       </span>
                       <span className="text-xs text-mist">{billingLabel(plan.billing)}</span>
                     </p>
-                    <p className="mt-3 font-mono text-xs text-volt">{plan.duration}</p>
+                    <p className="mt-3 font-mono text-xs text-gold">{plan.duration}</p>
+
+                    {plan.firstTimePriceJpy !== undefined && (
+                      <p className="mt-6 flex items-center justify-between gap-4 border border-hex/40 bg-hex/5 px-4 py-3">
+                        <span className="text-sm font-bold text-hex">
+                          初回お試し
+                          <span className="mt-0.5 block text-[11px] font-normal text-mist">
+                            はじめての方は最初の1試合のみ
+                          </span>
+                        </span>
+                        <span className="font-display text-3xl font-bold leading-none text-bone">
+                          {formatYen(plan.firstTimePriceJpy)}
+                        </span>
+                      </p>
+                    )}
                   </div>
 
                   <div className="flex flex-1 flex-col">
@@ -58,7 +72,7 @@ export function PricingSection() {
                     >
                       {plan.features.map((feature) => (
                         <li key={feature} className="flex gap-2.5 text-sm">
-                          <span aria-hidden className="mt-[0.7em] h-1 w-2.5 shrink-0 bg-volt" />
+                          <span aria-hidden className="mt-[0.7em] h-1 w-2.5 shrink-0 bg-gold" />
                           {feature}
                         </li>
                       ))}

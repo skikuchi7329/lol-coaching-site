@@ -22,7 +22,8 @@ export function Header() {
           className="font-display text-lg font-bold tracking-[0.18em]"
           onClick={() => setOpen(false)}
         >
-          <span className="text-volt">/</span> {site.siteName}
+          <span aria-hidden className="diamond mr-2 align-middle" />
+          {site.siteName}
         </Link>
 
         <nav aria-label="メインメニュー" className="hidden items-center gap-8 md:flex">

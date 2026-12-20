@@ -10,7 +10,7 @@ export function Hero() {
       <div aria-hidden className="bg-grid absolute inset-0" />
       <div
         aria-hidden
-        className="absolute -right-40 -top-40 h-[32rem] w-[32rem] rounded-full bg-volt/10 blur-[120px]"
+        className="absolute -right-40 -top-40 h-[32rem] w-[32rem] rounded-full bg-hex/10 blur-[120px]"
       />
       <div
         aria-hidden
@@ -20,14 +20,14 @@ export function Hero() {
       <div className="relative mx-auto grid max-w-6xl gap-12 px-5 pb-20 pt-16 sm:pt-24 lg:grid-cols-[1.25fr_1fr] lg:items-end lg:pb-28">
         <div>
           <p className="mb-6 inline-flex items-center gap-2 border border-line bg-ink-900/80 px-3 py-1 font-mono text-[11px] tracking-[0.25em] text-mist">
-            <span aria-hidden className="h-1.5 w-1.5 animate-pulse rounded-full bg-volt" />
+            <span aria-hidden className="h-1.5 w-1.5 animate-pulse rounded-full bg-hex" />
             LEAGUE OF LEGENDS / VOD REVIEW
           </p>
 
           <h1 className="font-display text-4xl font-bold leading-[1.2] tracking-tight sm:text-6xl">
             負け方を変えれば、
             <br />
-            <span className="text-volt">ランクは上がる。</span>
+            <span className="text-gilded">ランクは上がる。</span>
           </h1>
 
           <p className="mt-6 max-w-xl text-sm text-mist sm:text-base">{site.description}</p>
@@ -53,7 +53,7 @@ export function Hero() {
         </div>
 
         {/* スコアボード風のプロフィールカード */}
-        <aside className="clip-corner border border-line bg-ink-900/90 p-px">
+        <aside className="clip-corner bg-linear-to-b from-gold to-gold-dim p-px">
           <div className="clip-corner bg-ink-900 p-6">
             <div className="flex items-center justify-between border-b border-line pb-4">
               <div>
@@ -62,7 +62,7 @@ export function Hero() {
                   {site.coachName}
                 </p>
               </div>
-              <span className="bg-volt px-2 py-0.5 font-mono text-[10px] font-bold tracking-widest text-ink-950">
+              <span className="border border-hex/60 px-2 py-0.5 font-mono text-[10px] font-bold tracking-widest text-hex">
                 受付中
               </span>
             </div>
@@ -88,7 +88,7 @@ export function Hero() {
 
             <Link
               href="#proof"
-              className="flex items-center justify-between border-t border-line pt-4 text-xs text-mist transition hover:text-volt"
+              className="flex items-center justify-between border-t border-line pt-4 text-xs text-mist transition hover:text-gold"
             >
               ランク証明を見る
               <span aria-hidden>↓</span>

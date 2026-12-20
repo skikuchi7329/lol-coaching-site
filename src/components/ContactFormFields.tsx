@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useId, useState, type FormEvent, type ReactNode } from "react";
-import { billingLabel, formatPrice, planIds, plans, type PlanId } from "@/data/plans";
+import { billingLabel, formatPrice, formatYen, planIds, plans, type PlanId } from "@/data/plans";
 import {
   contactSchema,
   ranks,
@@ -18,6 +18,7 @@ type FormValues = {
   email: string;
   discordId: string;
   riotId: string;
+  vodUrl: string;
   rank: string;
   role: string;
   planId: string;
@@ -31,6 +32,7 @@ const initialValues: FormValues = {
   email: "",
   discordId: "",
   riotId: "",
+  vodUrl: "",
   rank: "",
   role: "",
   // プランが1つしかない場合は最初から選択済みにする
@@ -75,7 +77,7 @@ function Field({
       <label htmlFor={id} className="mb-1.5 flex items-center gap-2 text-sm font-bold">
         {label}
         {required ? (
-          <span className="bg-volt/15 px-1.5 font-mono text-[10px] font-normal text-volt">
+          <span className="bg-gold/15 px-1.5 font-mono text-[10px] font-normal text-gold">
             必須
           </span>
         ) : (
@@ -158,7 +160,7 @@ export function ContactFormFields() {
   if (status.type === "success") {
     return (
       <div role="status" className="py-8 text-center">
-        <p className="font-mono text-xs tracking-[0.3em] text-volt">REQUEST SENT</p>
+        <p className="font-mono text-xs tracking-[0.3em] text-gold">REQUEST SENT</p>
         <h3 className="mt-3 font-display text-2xl font-bold">お申し込みを受け付けました</h3>
         <p className="mt-3 text-sm text-mist">
           通常2日以内に、入力いただいたDiscord ID宛にご連絡します。
@@ -282,7 +284,9 @@ export function ContactFormFields() {
         <p className="flex flex-wrap items-baseline justify-between gap-2 border border-line bg-ink-800 px-4 py-3 text-sm">
           <span className="font-bold">{plans[0].name}</span>
           <span className="font-mono text-xs text-mist">
-            {plans[0].duration} ／ {formatPrice(plans[0])} {billingLabel(plans[0].billing)}
+            {formatPrice(plans[0])} {billingLabel(plans[0].billing)}
+            {plans[0].firstTimePriceJpy !== undefined &&
+              ` ／ 初回 ${formatYen(plans[0].firstTimePriceJpy)}`}
           </span>
         </p>
       ) : (
@@ -304,6 +308,25 @@ export function ContactFormFields() {
           )}
         </Field>
       )}
+
+      <Field
+        label="録画のURL"
+        error={errors.vodUrl}
+        hint="YouTube限定公開 または ギガファイル便のURL。後からDiscordで送っても大丈夫です"
+      >
+        {(props) => (
+          <input
+            {...props}
+            type="url"
+            inputMode="url"
+            className="field"
+            autoComplete="off"
+            placeholder="https://youtu.be/..."
+            value={values.vodUrl}
+            onChange={(e) => set("vodUrl", e.target.value)}
+          />
+        )}
+      </Field>
 
       <Field
         label="相談したいこと"
@@ -339,17 +362,17 @@ export function ContactFormFields() {
         <label className="flex cursor-pointer items-start gap-3 text-sm">
           <input
             type="checkbox"
-            className="mt-1 h-4 w-4 shrink-0 accent-volt"
+            className="mt-1 h-4 w-4 shrink-0 accent-gold"
             checked={values.agree}
             aria-invalid={Boolean(errors.agree)}
             onChange={(e) => set("agree", e.target.checked)}
           />
           <span>
-            <Link href="/legal/terms" target="_blank" className="text-volt underline">
+            <Link href="/legal/terms" target="_blank" className="text-gold underline">
               利用規約
             </Link>
             および
-            <Link href="/legal/tokusho" target="_blank" className="text-volt underline">
+            <Link href="/legal/tokusho" target="_blank" className="text-gold underline">
               特定商取引法に基づく表記
             </Link>
             を確認し、同意します。

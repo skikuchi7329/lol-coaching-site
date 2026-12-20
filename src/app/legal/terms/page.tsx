@@ -93,7 +93,7 @@ export default function TermsPage() {
       <div className="space-y-10">
         {articles.map((article) => (
           <section key={article.title}>
-            <h2 className="border-l-2 border-volt pl-3 text-base font-bold">
+            <h2 className="border-l-2 border-gold pl-3 text-base font-bold">
               {article.title}
             </h2>
             <div className="mt-3 space-y-2 text-sm text-mist">

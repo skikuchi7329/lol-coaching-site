@@ -1,21 +1,26 @@
 @import "tailwindcss";
+@import "@fontsource/cinzel/latin-600.css";
+@import "@fontsource/cinzel/latin-700.css";
 
 @theme {
-  --color-ink-950: #06080b;
-  --color-ink-900: #0a0d12;
-  --color-ink-800: #10151c;
-  --color-ink-700: #18202a;
-  --color-line: #232d3a;
-  --color-mist: #8b98a9;
-  --color-bone: #e8edf2;
-  --color-volt: #d4ff3f;
-  --color-volt-dim: #a9cc2f;
+  /* League of Legends のクライアントを意識した、濃紺 × ゴールド × ヘクステックブルーの配色 */
+  --color-ink-950: #010a13;
+  --color-ink-900: #06111d;
+  --color-ink-800: #0a1828;
+  --color-ink-700: #132536;
+  --color-line: #3a301c;
+  --color-mist: #a09b8c;
+  --color-bone: #f0e6d2;
+  --color-gold: #c8aa6e;
+  --color-gold-dim: #785a28;
+  --color-hex: #0ac8b9;
   --color-danger: #ff6b6b;
 
   --font-sans: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP",
     "Yu Gothic UI", "Meiryo", system-ui, sans-serif;
-  --font-display: "Avenir Next Condensed", "Arial Narrow", "Roboto Condensed",
-    "Hiragino Kaku Gothic ProN", "Noto Sans JP", system-ui, sans-serif;
+  /* 英数字は Cinzel、日本語はゴシック体にフォールバック */
+  --font-display: "Cinzel", "Hiragino Kaku Gothic ProN", "Hiragino Sans",
+    "Noto Sans JP", "Yu Gothic UI", "Meiryo", system-ui, sans-serif;
   --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", "Roboto Mono", Menlo,
     Consolas, monospace;
 }
@@ -36,12 +41,12 @@
   }
 
   ::selection {
-    background-color: var(--color-volt);
+    background-color: var(--color-gold);
     color: var(--color-ink-950);
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-volt);
+    outline: 2px solid var(--color-gold);
     outline-offset: 2px;
   }
 
@@ -84,21 +89,34 @@
 @layer components {
   .bg-grid {
     background-image:
-      linear-gradient(to right, rgb(255 255 255 / 0.035) 1px, transparent 1px),
-      linear-gradient(to bottom, rgb(255 255 255 / 0.035) 1px, transparent 1px);
+      linear-gradient(to right, rgb(200 170 110 / 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(200 170 110 / 0.04) 1px, transparent 1px);
     background-size: 56px 56px;
   }
 
   .btn-primary {
-    @apply clip-corner-sm inline-flex items-center justify-center gap-2 bg-volt px-6 py-3 text-sm font-bold tracking-wide text-ink-950 transition hover:bg-white disabled:cursor-not-allowed disabled:opacity-60;
+    @apply clip-corner-sm inline-flex items-center justify-center gap-2 bg-linear-to-b from-[#e3c98f] to-[#b8975a] px-6 py-3 text-sm font-bold tracking-wide text-ink-950 transition hover:from-bone hover:to-gold disabled:cursor-not-allowed disabled:opacity-60;
   }
 
   .btn-ghost {
-    @apply clip-corner-sm inline-flex items-center justify-center gap-2 bg-ink-700 px-6 py-3 text-sm font-bold tracking-wide text-bone transition hover:bg-line;
+    @apply clip-corner-sm inline-flex items-center justify-center gap-2 bg-ink-700 px-6 py-3 text-sm font-bold tracking-wide text-gold transition hover:bg-line;
   }
 
   .field {
-    @apply w-full border border-line bg-ink-900 px-3.5 py-2.5 text-sm text-bone placeholder:text-mist/60 transition focus:border-volt focus:outline-none;
+    @apply w-full border border-line bg-ink-900 px-3.5 py-2.5 text-sm text-bone placeholder:text-mist/60 transition focus:border-gold focus:outline-none;
+  }
+
+  /* 見出しなどに使う金のグラデーション文字 */
+  .text-gilded {
+    background-image: linear-gradient(to bottom, #f0e6d2, #c8aa6e 55%, #9a7b3f);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* 菱形の飾り */
+  .diamond {
+    @apply inline-block h-1.5 w-1.5 shrink-0 rotate-45 bg-gold;
   }
 
   .field[aria-invalid="true"] {

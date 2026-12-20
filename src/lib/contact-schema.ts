@@ -15,6 +15,15 @@ export const ranks = [
 
 export const roles = ["TOP", "JUNGLE", "MID", "ADC", "SUPPORT"] as const;
 
+function isHttpUrl(value: string): boolean {
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" || url.protocol === "http:";
+  } catch {
+    return false;
+  }
+}
+
 /** クライアント・サーバー共用の申込フォームスキーマ */
 export const contactSchema = z.object({
   name: z
@@ -39,6 +48,13 @@ export const contactSchema = z.object({
     .max(40, "40文字以内で入力してください")
     .refine((v) => v === "" || /^.{3,16}#[\p{L}\p{N}]{3,5}$/u.test(v), {
       message: "「ゲーム名#タグ」の形式で入力してください（例: Summoner#JP1）",
+    }),
+  vodUrl: z
+    .string("入力してください")
+    .trim()
+    .max(300, "300文字以内で入力してください")
+    .refine((v) => v === "" || isHttpUrl(v), {
+      message: "https:// から始まるURLを入力してください",
     }),
   rank: z.enum(ranks, "現在のランクを選択してください"),
   role: z.enum(roles, "メインロールを選択してください"),

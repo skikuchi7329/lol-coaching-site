@@ -15,6 +15,8 @@ export type Plan = {
   summary: string;
   /** 税込価格（円） */
   priceJpy: number;
+  /** 初回のみの税込価格（円）。設定すると「初回 ¥xxx」と表示される */
+  firstTimePriceJpy?: number;
   billing: BillingType;
   /** 所要時間・回数などの表記 */
   duration: string;
@@ -34,9 +36,10 @@ export const plans: Plan[] = [
     id: "vod-review",
     name: "VODレビュー",
     summary: "録画1試合を一緒に見返し、負け筋と改善点を洗い出します。",
-    priceJpy: 5000,
+    priceJpy: 2000,
+    firstTimePriceJpy: 500,
     billing: "one-time",
-    duration: "60分 / 1試合",
+    duration: "1試合まるごと / Discord通話でレビュー",
     features: [
       "リプレイ1試合を通しでレビュー",
       "レーン戦・ウェーブ管理・視界・集団戦の判断をチェック",
@@ -63,7 +66,25 @@ export const faqs: Faq[] = [
     id: "tools",
     question: "必要なものはありますか？",
     answer:
-      "Discord（通話・画面共有）と、レビュー対象の試合のリプレイがあれば受講できます。マイクがない場合はテキストでの受講も可能です。",
+      "レビューしてほしい試合の録画と、Discord（通話・画面共有）が使える環境があれば受講できます。マイクがない場合はテキストでの受講も可能です。",
+  },
+  {
+    id: "vod-submit",
+    question: "録画はどうやって送ればいいですか？",
+    answer:
+      "YouTubeに「限定公開」でアップロードしてURLを送っていただく方法をおすすめしています。YouTubeを使いたくない場合は、ギガファイル便で動画ファイルを共有していただいても大丈夫です。URLは申込フォーム、またはDiscordでお送りください。",
+  },
+  {
+    id: "vod-record",
+    question: "どんな録画を用意すればいいですか？",
+    answer:
+      "自分視点で1試合を最初から最後まで録画したものをご用意ください。OBSなどの録画ソフトで試合中に録画するか、試合後にクライアントのリプレイを再生しながら録画する方法があります。クライアントのリプレイファイルはパッチが変わると再生できなくなるため、動画での共有をお願いしています。",
+  },
+  {
+    id: "first-time",
+    question: "初回価格は誰でも使えますか？",
+    answer:
+      "初めてお申し込みいただく方は、最初の1試合を初回価格で受けられます。2回目以降は通常価格となります。",
   },
   {
     id: "payment",
@@ -101,6 +122,10 @@ export function formatPrice(plan: Plan): string {
   return `¥${plan.priceJpy.toLocaleString("ja-JP")}`;
 }
 
+export function formatYen(amount: number): string {
+  return `¥${amount.toLocaleString("ja-JP")}`;
+}
+
 export function billingLabel(billing: BillingType): string {
-  return billing === "monthly" ? "/ 月（税込）" : "/ 回（税込）";
+  return billing === "monthly" ? "/ 月（税込）" : "/ 1試合（税込）";
 }

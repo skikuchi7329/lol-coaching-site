@@ -52,7 +52,7 @@ export function ProofSection() {
         <div className="mt-16 grid gap-8 md:grid-cols-3">
           {principles.map((item, index) => (
             <div key={item.title} className="border-t border-line pt-5">
-              <p className="font-mono text-xs text-volt">
+              <p className="font-mono text-xs text-gold">
                 {String(index + 1).padStart(2, "0")}
               </p>
               <h3 className="mt-2 text-lg font-bold">{item.title}</h3>

@@ -47,7 +47,7 @@ export function CopyDiscordButton({ discordId, className = "" }: Props) {
     <button
       type="button"
       onClick={handleClick}
-      className={`group inline-flex items-center gap-3 border border-line bg-ink-900 py-2 pl-4 pr-2 text-left transition hover:border-volt ${className}`}
+      className={`group inline-flex items-center gap-3 border border-line bg-ink-900 py-2 pl-4 pr-2 text-left transition hover:border-gold ${className}`}
       aria-label={`Discord ID ${discordId} をコピー`}
     >
       <span className="min-w-0">
@@ -60,7 +60,7 @@ export function CopyDiscordButton({ discordId, className = "" }: Props) {
         aria-live="polite"
         className={`shrink-0 px-3 py-1.5 font-mono text-xs font-bold transition ${
           status === "copied"
-            ? "bg-volt text-ink-950"
+            ? "bg-gold text-ink-950"
             : status === "failed"
               ? "bg-danger text-ink-950"
               : "bg-ink-700 text-bone group-hover:bg-line"

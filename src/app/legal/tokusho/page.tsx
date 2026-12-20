@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { LegalPage } from "@/components/LegalPage";
-import { billingLabel, formatPrice, plans } from "@/data/plans";
+import { billingLabel, formatPrice, formatYen, plans } from "@/data/plans";
 
 export const metadata: Metadata = {
   title: "特定商取引法に基づく表記",
@@ -28,6 +28,8 @@ const rows: Row[] = [
         {plans.map((plan) => (
           <li key={plan.id}>
             {plan.name}: {formatPrice(plan)} {billingLabel(plan.billing)}
+            {plan.firstTimePriceJpy !== undefined &&
+              `（初回のみ ${formatYen(plan.firstTimePriceJpy)}）`}
           </li>
         ))}
       </ul>

@@ -17,14 +17,14 @@ export function LegalPage({ eyebrow, title, updatedAt, children }: Props) {
     <>
       <Header />
       <main className="mx-auto max-w-3xl px-5 py-16 sm:py-24">
-        <p className="mb-3 flex items-center gap-3 font-mono text-xs tracking-[0.3em] text-volt">
-          <span aria-hidden className="h-px w-8 bg-volt" />
+        <p className="mb-3 flex items-center gap-3 font-display text-xs font-bold tracking-[0.3em] text-gold">
+          <span aria-hidden className="diamond" />
           {eyebrow}
         </p>
         <h1 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">{title}</h1>
         <p className="mt-3 font-mono text-xs text-mist">最終更新日: {updatedAt}</p>
 
-        <p className="mt-8 border border-volt/40 bg-volt/5 px-4 py-3 text-xs text-volt">
+        <p className="mt-8 border border-gold/40 bg-gold/5 px-4 py-3 text-xs text-gold">
           このページは雛形です。【 】内は仮の記載のため、公開前に実際の内容へ差し替え、必要に応じて専門家の確認を受けてください。
         </p>
 

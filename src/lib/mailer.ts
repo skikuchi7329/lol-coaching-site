@@ -15,6 +15,7 @@ function buildBody(input: ContactInput): string {
     `メール: ${input.email}`,
     `Discord ID: ${input.discordId}`,
     `Riot ID: ${input.riotId || "（未入力）"}`,
+    `録画URL: ${input.vodUrl || "（未入力・後送）"}`,
     `現在のランク: ${input.rank}`,
     `メインロール: ${input.role}`,
     `希望プラン: ${plan?.name ?? input.planId}`,

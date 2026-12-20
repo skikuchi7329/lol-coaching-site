@@ -8,7 +8,8 @@ export function Footer() {
         <div className="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
           <div>
             <p className="font-display text-lg font-bold tracking-[0.18em]">
-              <span className="text-volt">/</span> {site.siteName}
+              <span aria-hidden className="diamond mr-2 align-middle" />
+              {site.siteName}
             </p>
             <p className="mt-2 text-xs text-mist">League of Legends VODレビュー</p>
           </div>

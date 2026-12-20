@@ -14,9 +14,9 @@ export function FaqSection() {
         <div className="border-t border-line">
           {faqs.map((faq) => (
             <details key={faq.id} className="group border-b border-line">
-              <summary className="flex cursor-pointer list-none items-start justify-between gap-4 py-5 text-sm font-bold transition hover:text-volt sm:text-base [&::-webkit-details-marker]:hidden">
+              <summary className="flex cursor-pointer list-none items-start justify-between gap-4 py-5 text-sm font-bold transition hover:text-gold sm:text-base [&::-webkit-details-marker]:hidden">
                 <span className="flex gap-3">
-                  <span aria-hidden className="font-mono text-volt">
+                  <span aria-hidden className="font-mono text-gold">
                     Q.
                   </span>
                   {faq.question}
