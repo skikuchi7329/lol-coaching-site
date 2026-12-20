@@ -4,7 +4,7 @@
  */
 
 /** プランを増やす場合はここにIDを追加する */
-export type PlanId = "vod-review";
+export type PlanId = "text-review" | "call-review";
 
 export type BillingType = "one-time" | "monthly";
 
@@ -33,19 +33,35 @@ export type Faq = {
 
 export const plans: Plan[] = [
   {
-    id: "vod-review",
-    name: "VODレビュー",
-    summary: "録画1試合を一緒に見返し、負け筋と改善点を洗い出します。",
+    id: "text-review",
+    name: "テキストレビュー",
+    summary: "録画1試合をコーチが見て、改善点をテキストにまとめてお送りします。",
     priceJpy: 2000,
     firstTimePriceJpy: 500,
     billing: "one-time",
-    duration: "1試合まるごと / Discord通話でレビュー",
+    duration: "日程調整なし / 録画受領から3日以内を目安に返信",
     features: [
-      "リプレイ1試合を通しでレビュー",
-      "レーン戦・ウェーブ管理・視界・集団戦の判断をチェック",
+      "録画1試合を通しでチェック",
+      "場面ごとの指摘をタイムスタンプ付きで送付",
+      "次の試合で意識するポイントを1〜2点に整理",
+      "内容についての質問をDiscordで受付",
+    ],
+  },
+  {
+    id: "call-review",
+    name: "通話レビュー",
+    summary: "Discord通話で録画1試合を一緒に見返し、その場で質問しながら進めます。",
+    priceJpy: 3000,
+    firstTimePriceJpy: 500,
+    billing: "one-time",
+    duration: "Discord通話 / 画面共有で一緒に視聴",
+    features: [
+      "録画1試合を止めながら一緒にレビュー",
+      "その場面で取れた選択肢をその場で質問・相談",
       "チャンピオンプール・ルーンの相談",
       "改善ポイントをまとめたメモを送付",
     ],
+    recommended: true,
   },
 ];
 
@@ -66,7 +82,7 @@ export const faqs: Faq[] = [
     id: "tools",
     question: "必要なものはありますか？",
     answer:
-      "レビューしてほしい試合の録画と、Discord（通話・画面共有）が使える環境があれば受講できます。マイクがない場合はテキストでの受講も可能です。",
+      "レビューしてほしい試合の録画と、Discordのアカウントがあれば受講できます。通話レビューの場合は、Discordで通話できる環境をご用意ください。",
   },
   {
     id: "vod-submit",
@@ -79,6 +95,12 @@ export const faqs: Faq[] = [
     question: "どんな録画を用意すればいいですか？",
     answer:
       "自分視点で1試合を最初から最後まで録画したものをご用意ください。OBSなどの録画ソフトで試合中に録画するか、試合後にクライアントのリプレイを再生しながら録画する方法があります。クライアントのリプレイファイルはパッチが変わると再生できなくなるため、動画での共有をお願いしています。",
+  },
+  {
+    id: "which-plan",
+    question: "テキストレビューと通話レビューはどう違いますか？",
+    answer:
+      "テキストレビューは、コーチが録画を見て改善点を文章でお送りする形式で、日程を合わせる必要がありません。通話レビューは、Discord通話で録画を一緒に見ながら進める形式で、その場で質問や相談ができます。レビューする試合数はどちらも1試合です。",
   },
   {
     id: "first-time",
@@ -96,7 +118,7 @@ export const faqs: Faq[] = [
     id: "cancel",
     question: "キャンセルや日程変更はできますか？",
     answer:
-      "実施日の前日までにご連絡いただければ、日程の変更が可能です。キャンセル・返金の条件は利用規約をご確認ください。",
+      "通話レビューは、実施日の前日までにご連絡いただければ日程の変更が可能です。キャンセル・返金の条件は利用規約をご確認ください。",
   },
   {
     id: "guarantee",

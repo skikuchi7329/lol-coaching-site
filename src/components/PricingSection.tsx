@@ -12,10 +12,14 @@ export function PricingSection() {
         <SectionHeading
           eyebrow="PRICING"
           title="料金"
-          lead="1試合単位の都度払いです。入会金や月額料金はありません。はじめての方は初回価格でお試しいただけます。"
+          lead="1試合単位の都度払いです。入会金や月額料金はありません。文章で受け取るか、通話で一緒に見返すかを選べます。"
         />
 
-        <ul className={single ? "max-w-4xl" : "grid gap-5 lg:grid-cols-3"}>
+        <ul className={single
+              ? "max-w-4xl"
+              : plans.length === 2
+                ? "grid max-w-4xl gap-5 md:grid-cols-2"
+                : "grid gap-5 lg:grid-cols-3"}>
           {plans.map((plan) => {
             const highlight = single || plan.recommended;
             return (

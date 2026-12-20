@@ -301,7 +301,10 @@ export function ContactFormFields() {
               <option value="">選択してください</option>
               {plans.map((plan) => (
                 <option key={plan.id} value={plan.id}>
-                  {plan.name}（{formatPrice(plan)} {billingLabel(plan.billing)}）
+                  {plan.name}（{formatPrice(plan)} {billingLabel(plan.billing)}
+                  {plan.firstTimePriceJpy !== undefined &&
+                    ` ／ 初回 ${formatYen(plan.firstTimePriceJpy)}`}
+                  ）
                 </option>
               ))}
             </select>
