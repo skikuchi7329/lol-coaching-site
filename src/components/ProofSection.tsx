@@ -1,6 +1,6 @@
 import { RankProofSlot } from "@/components/RankProofSlot";
 import { SectionHeading } from "@/components/SectionHeading";
-import { site } from "@/data/site";
+import { getStats, site } from "@/data/site";
 
 const principles = [
   {
@@ -24,11 +24,11 @@ export function ProofSection() {
         <SectionHeading
           eyebrow="PROOF"
           title="実績とランク証明"
-          lead="コーチ本人のランクは、スクリーンショットで確認できる形で公開しています。"
+          lead="コーチ本人のランクは、戦績サイトとスクリーンショットで確認できる形で公開しています。"
         />
 
         <dl className="grid grid-cols-2 border-l border-t border-line lg:grid-cols-4">
-          {site.stats.map((stat) => (
+          {getStats().map((stat) => (
             <div key={stat.label} className="border-b border-r border-line p-5 sm:p-6">
               <dt className="font-mono text-[11px] tracking-[0.2em] text-mist">
                 {stat.label}
@@ -42,6 +42,19 @@ export function ProofSection() {
             </div>
           ))}
         </dl>
+
+        <p className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-mist">
+          <span className="font-mono text-xs text-bone">{site.riotId}</span>
+          <a
+            href={site.opggUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 text-gold underline underline-offset-4 transition hover:text-bone"
+          >
+            OP.GGで戦績を確認する
+            <span aria-hidden>↗</span>
+          </a>
+        </p>
 
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {site.proofImages.map((image) => (

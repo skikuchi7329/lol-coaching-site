@@ -43,7 +43,17 @@ export type SiteConfig = {
   discordId: string;
   /** メインロール・サーバーなどHeroに出す短いタグ */
   tags: string[];
-  stats: ProofStat[];
+  /** OP.GG などの戦績ページ。ランクの裏付けとしてリンクする */
+  opggUrl: string;
+  /** Riot ID（ゲーム名#タグ） */
+  riotId: string;
+  /** LoLを始めた年。LoL歴はこの年から自動計算される */
+  lolStartYear: number;
+  /** LoLを始めたシーズンの表記 */
+  lolStartSeason: string;
+  peakRank: string;
+  currentRank: string;
+  mainRoles: string;
   proofImages: ProofImage[];
   /** 録画（VOD）の受け取り方法 */
   vodMethods: VodMethod[];
@@ -57,15 +67,16 @@ export const site: SiteConfig = {
   url: "https://example.com", // TODO: 本番URL
   noindex: true, // TODO: 仮の内容を差し替え終わったら false にする
   discordId: "your_discord_id", // TODO: Discord ID
-  tags: ["JP サーバー", "メインロール: MID", "全ロール対応"], // TODO
+  tags: ["JP サーバー", "メインロール: ADC / SUP", "対象: 初心者〜エメラルド"],
 
-  // TODO: 実際の実績に差し替え（証明できる数値だけを載せる）
-  stats: [
-    { label: "最高ランク", value: "Master", note: "S00 / JP" },
-    { label: "現在ランク", value: "Diamond I", note: "ソロ/デュオ" },
-    { label: "LoL歴", value: "0年", note: "S0〜" },
-    { label: "コーチング実施", value: "0回", note: "累計" },
-  ],
+  opggUrl:
+    "https://op.gg/lol/summoners/jp/%E5%83%95%E3%81%8C%E5%90%9B%E3%82%92%E5%AE%88%E3%82%8B%E3%81%8B%E3%82%89-%E5%BF%A0%E7%8A%AC%E3%82%A8%E3%82%BA",
+  riotId: "僕が君を守るから#忠犬エズ",
+  lolStartYear: 2014,
+  lolStartSeason: "シーズン4",
+  peakRank: "Master",
+  currentRank: "Master",
+  mainRoles: "ADC / SUP",
 
   proofImages: [
     {
@@ -107,3 +118,19 @@ export const site: SiteConfig = {
     },
   ],
 };
+
+/** 日本時間での現在の年 */
+function currentYearJst(now: Date): number {
+  return new Date(now.getTime() + 9 * 60 * 60 * 1000).getUTCFullYear();
+}
+
+/** 実績の数値。LoL歴は開始年から毎年自動で増える */
+export function getStats(now: Date = new Date()): ProofStat[] {
+  const years = currentYearJst(now) - site.lolStartYear;
+  return [
+    { label: "最高ランク", value: site.peakRank, note: "ソロ/デュオ・JP" },
+    { label: "現在ランク", value: site.currentRank, note: "ソロ/デュオ・JP" },
+    { label: "LoL歴", value: `${years}年`, note: `${site.lolStartSeason}〜` },
+    { label: "メインロール", value: site.mainRoles, note: "ボットレーン" },
+  ];
+}

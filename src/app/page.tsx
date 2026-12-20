@@ -7,6 +7,9 @@ import { Hero } from "@/components/Hero";
 import { PricingSection } from "@/components/PricingSection";
 import { ProofSection } from "@/components/ProofSection";
 
+// LoL歴や年表記を自動で更新するため、1日に1回ページを再生成する
+export const revalidate = 86400;
+
 export default function HomePage() {
   return (
     <>

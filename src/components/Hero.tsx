@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { CopyDiscordButton } from "@/components/CopyDiscordButton";
-import { site } from "@/data/site";
+import { getStats, site } from "@/data/site";
 
 export function Hero() {
-  const [peak, current] = site.stats;
+  const [peak, current] = getStats();
 
   return (
     <section className="relative overflow-hidden border-b border-line">
