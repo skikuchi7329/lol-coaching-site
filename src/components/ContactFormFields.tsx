@@ -24,6 +24,7 @@ type FormValues = {
   planId: string;
   message: string;
   agree: boolean;
+  ageConfirm: boolean;
   website: string;
 };
 
@@ -39,6 +40,7 @@ const initialValues: FormValues = {
   planId: plans.length === 1 ? plans[0].id : "",
   message: "",
   agree: false,
+  ageConfirm: false,
   website: "",
 };
 
@@ -374,7 +376,11 @@ export function ContactFormFields() {
             <Link href="/legal/terms" target="_blank" className="text-gold underline">
               利用規約
             </Link>
-            および
+            ・
+            <Link href="/legal/privacy" target="_blank" className="text-gold underline">
+              プライバシーポリシー
+            </Link>
+            ・
             <Link href="/legal/tokusho" target="_blank" className="text-gold underline">
               特定商取引法に基づく表記
             </Link>
@@ -384,6 +390,22 @@ export function ContactFormFields() {
         {errors.agree && (
           <p role="alert" className="mt-1.5 text-xs text-danger">
             {errors.agree}
+          </p>
+        )}
+
+        <label className="mt-3 flex cursor-pointer items-start gap-3 text-sm">
+          <input
+            type="checkbox"
+            className="mt-1 h-4 w-4 shrink-0 accent-gold"
+            checked={values.ageConfirm}
+            aria-invalid={Boolean(errors.ageConfirm)}
+            onChange={(e) => set("ageConfirm", e.target.checked)}
+          />
+          <span>18歳以上です。18歳未満の場合は、保護者の同意を得ています。</span>
+        </label>
+        {errors.ageConfirm && (
+          <p role="alert" className="mt-1.5 text-xs text-danger">
+            {errors.ageConfirm}
           </p>
         )}
       </div>

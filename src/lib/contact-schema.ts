@@ -63,7 +63,8 @@ export const contactSchema = z.object({
     .string("入力してください")
     .trim()
     .max(1000, "1000文字以内で入力してください"),
-  agree: z.literal(true, "利用規約への同意が必要です"),
+  agree: z.literal(true, "利用規約などへの同意が必要です"),
+  ageConfirm: z.literal(true, "確認のうえチェックを入れてください"),
   /** ハニーポット。人間には見えない項目で、値が入っていたらボットとみなす */
   website: z.string().max(0).optional(),
 });

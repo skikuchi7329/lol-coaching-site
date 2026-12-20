@@ -32,6 +32,11 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/legal/privacy" className="transition hover:text-bone">
+                  プライバシーポリシー
+                </Link>
+              </li>
+              <li>
                 <Link href="/legal/tokusho" className="transition hover:text-bone">
                   特定商取引法に基づく表記
                 </Link>
