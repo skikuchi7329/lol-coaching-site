@@ -41,7 +41,7 @@ export const site: SiteConfig = {
   siteName: "RIFT COACHING",
   coachName: "YOUR NAME", // TODO: コーチ名
   description:
-    "League of Legends の個人コーチング。VODレビューとライブコーチングで、あなたの試合から「次の1試合で変えること」を具体的に持ち帰ってもらいます。",
+    "League of Legends のVODレビュー専門コーチング。録画した試合を一緒に見返し、あなたの試合から「次の1試合で変えること」を具体的に持ち帰ってもらいます。",
   url: "https://example.com", // TODO: 本番URL
   discordId: "your_discord_id", // TODO: Discord ID
   tags: ["JP サーバー", "メインロール: MID", "全ロール対応"], // TODO

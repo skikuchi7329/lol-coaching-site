@@ -21,7 +21,7 @@ export function Hero() {
         <div>
           <p className="mb-6 inline-flex items-center gap-2 border border-line bg-ink-900/80 px-3 py-1 font-mono text-[11px] tracking-[0.25em] text-mist">
             <span aria-hidden className="h-1.5 w-1.5 animate-pulse rounded-full bg-volt" />
-            LEAGUE OF LEGENDS / 1 ON 1 COACHING
+            LEAGUE OF LEGENDS / VOD REVIEW
           </p>
 
           <h1 className="font-display text-4xl font-bold leading-[1.2] tracking-tight sm:text-6xl">
@@ -45,7 +45,7 @@ export function Hero() {
 
           <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-stretch">
             <Link href="#contact" className="btn-primary px-8 py-4 text-base">
-              コーチングを申し込む
+              VODレビューを申し込む
               <span aria-hidden>→</span>
             </Link>
             <CopyDiscordButton discordId={site.discordId} />

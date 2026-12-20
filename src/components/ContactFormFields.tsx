@@ -33,7 +33,8 @@ const initialValues: FormValues = {
   riotId: "",
   rank: "",
   role: "",
-  planId: "",
+  // プランが1つしかない場合は最初から選択済みにする
+  planId: plans.length === 1 ? plans[0].id : "",
   message: "",
   agree: false,
   website: "",
@@ -277,23 +278,32 @@ export function ContactFormFields() {
         </Field>
       </div>
 
-      <Field label="希望プラン" required error={errors.planId}>
-        {(props) => (
-          <select
-            {...props}
-            className="field"
-            value={values.planId}
-            onChange={(e) => set("planId", e.target.value)}
-          >
-            <option value="">選択してください</option>
-            {plans.map((plan) => (
-              <option key={plan.id} value={plan.id}>
-                {plan.name}（{formatPrice(plan)} {billingLabel(plan.billing)}）
-              </option>
-            ))}
-          </select>
-        )}
-      </Field>
+      {plans.length === 1 ? (
+        <p className="flex flex-wrap items-baseline justify-between gap-2 border border-line bg-ink-800 px-4 py-3 text-sm">
+          <span className="font-bold">{plans[0].name}</span>
+          <span className="font-mono text-xs text-mist">
+            {plans[0].duration} ／ {formatPrice(plans[0])} {billingLabel(plans[0].billing)}
+          </span>
+        </p>
+      ) : (
+        <Field label="希望プラン" required error={errors.planId}>
+          {(props) => (
+            <select
+              {...props}
+              className="field"
+              value={values.planId}
+              onChange={(e) => set("planId", e.target.value)}
+            >
+              <option value="">選択してください</option>
+              {plans.map((plan) => (
+                <option key={plan.id} value={plan.id}>
+                  {plan.name}（{formatPrice(plan)} {billingLabel(plan.billing)}）
+                </option>
+              ))}
+            </select>
+          )}
+        </Field>
+      )}
 
       <Field
         label="相談したいこと"

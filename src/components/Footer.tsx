@@ -10,7 +10,7 @@ export function Footer() {
             <p className="font-display text-lg font-bold tracking-[0.18em]">
               <span className="text-volt">/</span> {site.siteName}
             </p>
-            <p className="mt-2 text-xs text-mist">League of Legends 個人コーチング</p>
+            <p className="mt-2 text-xs text-mist">League of Legends VODレビュー</p>
           </div>
 
           <nav aria-label="フッターメニュー">

@@ -5,12 +5,12 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.siteName} | LoL 個人コーチング`,
+    default: `${site.siteName} | LoL VODレビュー`,
     template: `%s | ${site.siteName}`,
   },
   description: site.description,
   openGraph: {
-    title: `${site.siteName} | LoL 個人コーチング`,
+    title: `${site.siteName} | LoL VODレビュー`,
     description: site.description,
     type: "website",
     locale: "ja_JP",

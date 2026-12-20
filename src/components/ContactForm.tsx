@@ -12,7 +12,7 @@ export function ContactForm() {
         <div>
           <SectionHeading
             eyebrow="CONTACT"
-            title="コーチングを申し込む"
+            title="VODレビューを申し込む"
             lead="送信後、通常2日以内にDiscordでご連絡します。この時点では料金は発生しません。"
           />
           <div className="mb-10 lg:mb-0">

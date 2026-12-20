@@ -3,7 +3,8 @@
  * ★ 価格・内容は仮のサンプルです。公開前に実際の内容へ差し替えてください。
  */
 
-export type PlanId = "vod-review" | "live-coaching" | "monthly";
+/** プランを増やす場合はここにIDを追加する */
+export type PlanId = "vod-review";
 
 export type BillingType = "one-time" | "monthly";
 
@@ -38,37 +39,9 @@ export const plans: Plan[] = [
     duration: "60分 / 1試合",
     features: [
       "リプレイ1試合を通しでレビュー",
-      "レーン戦・ウェーブ管理のチェック",
-      "改善ポイントをまとめたメモを送付",
-    ],
-  },
-  {
-    id: "live-coaching",
-    name: "ライブコーチング",
-    summary: "実際のランク戦を観戦しながら、判断をその場でフィードバック。",
-    priceJpy: 8000,
-    billing: "one-time",
-    duration: "90分 / 1〜2試合",
-    features: [
-      "ランク戦をリアルタイムで観戦・解説",
-      "試合後にリプレイで要点を振り返り",
+      "レーン戦・ウェーブ管理・視界・集団戦の判断をチェック",
       "チャンピオンプール・ルーンの相談",
       "改善ポイントをまとめたメモを送付",
-    ],
-    recommended: true,
-  },
-  {
-    id: "monthly",
-    name: "月額継続プラン",
-    summary: "目標ランクを決めて、1か月単位で伴走します。",
-    priceJpy: 28000,
-    billing: "monthly",
-    duration: "月4回 / 各90分",
-    features: [
-      "ライブコーチング or VODレビューを月4回",
-      "Discordでの質問対応（テキスト）",
-      "毎回の課題設定と進捗の振り返り",
-      "日程の優先予約",
     ],
   },
 ];
